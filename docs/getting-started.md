@@ -70,11 +70,16 @@ using UserActivityLogger.Entities;
 public DbSet<UserActivityLog> UserActivityLogs => Set<UserActivityLog>();
 ```
 
-> **Table-name note:** EF Core conventionally uses the `DbSet` property name for the table name. The sample migration in this repository creates `UserActivityLog`. If you add or rename a `DbSet`, review the generated migration, or pin the table name explicitly:
->
-> ```csharp
-> builder.Entity<UserActivityLog>().ToTable("UserActivityLog");
-> ```
+The default table is `UserActivityLog`, as created by the sample migration. Adding or renaming a `DbSet` property leaves that mapping in place.
+
+If a previous version created your table as `UserActivityLogs` or another name by convention, map the existing table explicitly before upgrading and generating migrations:
+
+```csharp
+builder.ConfigureUserActivityLogger();
+builder.Entity<UserActivityLog>().ToTable("UserActivityLogs");
+```
+
+If you want to adopt `UserActivityLog` instead, review the generated migration and use an in-place table rename so the audit rows are preserved.
 
 ---
 
